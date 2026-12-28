@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Job — High-Fidelity Flow — Logistics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#111111',
+              hover: '#262626',
+              tint: '#E5E5E5',
+              soft: '#F5F5F5',
+              border: '#A3A3A3'
+            },
+            canvas: '#F5F5F5',
+            surface: '#FFFFFF',
+            subtle: '#FAFAFA',
+            ink: {
+              DEFAULT: '#0A0A0A',
+              muted: '#525252',
+              subtle: '#737373'
+            },
+            line: {
+              DEFAULT: '#E5E5E5',
+              strong: '#D4D4D4'
+            }
+          },
+          fontFamily: {
+            headline: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            title: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+            label: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @media (max-height: 700px) {
+      aside[aria-label="Sidebar"] { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+      aside[aria-label="Sidebar"] nav a { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+      main > header { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+      main > section.border-b { padding-top: 0.5rem; }
+      main > section.flex-1 { padding: 0.75rem; }
+      #jobs-table-body td { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+      section[aria-label="Create Job Drawer"] .drawer-header { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+      section[aria-label="Create Job Drawer"] .drawer-stepper { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+      section[aria-label="Create Job Drawer"] .drawer-footer { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink font-body antialiased selection:bg-brand-tint selection:text-brand">
+  <div class="relative h-dvh overflow-hidden flex bg-canvas">
+    <!-- Left Sidebar (collapsed by default, expands on hover over content) -->
+    <aside aria-label="Sidebar" class="group/sidebar fixed inset-y-0 left-0 z-10 w-[72px] hover:w-[220px] hover:shadow-xl transition-all duration-200 ease-out border-r border-line bg-surface flex flex-col justify-between px-3 group-hover/sidebar:px-4 py-4 shadow-[1px_0_3px_rgba(10,10,10,0.03)] overflow-y-auto overflow-x-hidden">
+      <div class="flex flex-col gap-5">
+        <!-- Brand Logo -->
+        <div class="flex items-center justify-center group-hover/sidebar:justify-start gap-2.5 px-0 group-hover/sidebar:px-2.5 py-1">
+          <div class="w-8 h-8 shrink-0 rounded-lg bg-brand text-white flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">local_shipping</span>
+          </div>
+          <span class="hidden group-hover/sidebar:inline font-headline font-bold text-[16px] tracking-tight text-ink whitespace-nowrap">LOGISTICS</span>
+        </div>
+
+        <nav aria-label="Main Navigation" class="flex flex-col gap-4">
+          <div class="flex flex-col gap-1">
+            <span class="hidden group-hover/sidebar:block font-label text-[11px] font-semibold tracking-wider text-ink-muted px-3 pb-1 uppercase whitespace-nowrap">MENU</span>
+            <a href="#" title="Dashboard" class="flex items-center justify-center group-hover/sidebar:justify-start gap-3 px-2 group-hover/sidebar:px-3 py-2 rounded-lg text-[13px] font-medium text-ink-muted hover:bg-subtle hover:text-ink transition-colors">
+              <span class="material-symbols-outlined text-[18px] shrink-0 text-ink-subtle" aria-hidden="true">grid_view</span>
+              <span class="hidden group-hover/sidebar:inline whitespace-nowrap">Dashboard</span>
+            </a>
+            <a href="#" title="Profile" class="relative flex items-center justify-center group-hover/sidebar:justify-between px-2 group-hover/sidebar:px-3 py-2 rounded-lg text-[13px] font-medium text-ink-muted hover:bg-subtle hover:text-ink transition-colors">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[18px] shrink-0 text-ink-subtle" aria-hidden="true">person</span>
+                <span class="hidden group-hover/sidebar:inline whitespace-nowrap">Profile</span>
+              </span>
+              <span class="font-label text-[10px] group-hover/sidebar:text-[11px] font-semibold bg-neutral-900 text-white w-4 h-4 group-hover/sidebar:w-5 group-hover/sidebar:h-5 rounded-full flex items-center justify-center tabular-nums absolute top-1 right-1 group-hover/sidebar:static">4</span>
+            </a>
+            <a href="#" title="Master" class="flex items-center justify-center group-hover/sidebar:justify-start gap-3 px-2 group-hover/sidebar:px-3 py-2 rounded-lg text-[13px] font-medium text-ink-muted hover:bg-subtle hover:text-ink transition-colors">
+              <span class="material-symbols-outlined text-[18px] shrink-0 text-ink-subtle" aria-hidden="true">tune</span>
+              <span class="hidden group-hover/sidebar:inline whitespace-nowrap">Master</span>
+            </a>
+            <a href="#" title="Jobs" aria-current="page" class="flex items-center justify-center group-hover/sidebar:justify-start gap-3 px-2 group-hover/sidebar:px-3 py-2 rounded-lg text-[13px] font-semibold bg-brand text-white shadow-sm">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">work</span>
+              <span class="hidden group-hover/sidebar:inline whitespace-nowrap">Jobs</span>
+            </a>
+            <a href="#" title="Track 30" class="flex items-center justify-center group-hover/sidebar:justify-start gap-3 px-2 group-hover/sidebar:px-3 py-2 rounded-lg text-[13px] font-medium text-ink-muted hover:bg-subtle hover:text-ink transition-colors">
+              <span class="material-symbols-outlined text-[18px] shrink-0 text-ink-subtle" aria-hidden="true">location_on</span>
+              <span class="hidden group-hover/sidebar:inline whitespace-nowrap">Track 30</span>
+            </a>
+            <a href="#" title="Track Vehicles" class="flex items-center justify-center group-hover/sidebar:justify-start gap-3 px-2 group-hover/sidebar:px-3 py-2 rounded-lg text-[13px] font-medium text-ink-muted hover:bg-subtle hover:text-ink transition-colors">
+              <span class="material-symbols-outlined text-[18px] shrink-0 text-ink-subtle" aria-hidden="true">directions_bus</span>
+              <span class="hidden group-hover/sidebar:inline whitespace-nowrap">Track Vehicles</span>
+            </a>
+            <a href="#" title="Expenses" class="flex items-center justify-center group-hover/sidebar:justify-start gap-3 px-2 group-hover/sidebar:px-3 py-2 rounded-lg text-[13px] font-medium text-ink-muted hover:bg-subtle hover:text-ink transition-colors">
+              <span class="material-symbols-outlined text-[18px] shrink-0 text-ink-subtle" aria-hidden="true">receipt_long</span>
+              <span class="hidden group-hover/sidebar:inline whitespace-nowrap">Expenses</span>
+            </a>
+            <a href="#" title="Benefits" class="flex items-center justify-center group-hover/sidebar:justify-start gap-3 px-2 group-hover/sidebar:px-3 py-2 rounded-lg text-[13px] font-medium text-ink-muted hover:bg-subtle hover:text-ink transition-colors">
+              <span class="material-symbols-outlined text-[18px] shrink-0 text-ink-subtle" aria-hidden="true">card_giftcard</span>
+              <span class="hidden group-hover/sidebar:inline whitespace-nowrap">Benefits</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1 pt-3 border-t border-line">
+            <span class="hidden group-hover/sidebar:block font-label text-[11px] font-semibold tracking-wider text-ink-muted px-3 pb-1 uppercase whitespace-nowrap">SUPPORT</span>
+            <a href="#" title="Settings" class="flex items-center justify-center group-hover/sidebar:justify-start gap-3 px-2 group-hover/sidebar:px-3 py-2 rounded-lg text-[13px] font-medium text-ink-muted hover:bg-subtle hover:text-ink transition-colors">
+              <span class="material-symbols-outlined text-[18px] shrink-0 text-ink-subtle" aria-hidden="true">settings</span>
+              <span class="hidden group-hover/sidebar:inline whitespace-nowrap">Settings</span>
+            </a>
+            <a href="#" title="Log Out" class="flex items-center justify-center group-hover/sidebar:justify-start gap-3 px-2 group-hover/sidebar:px-3 py-2 rounded-lg text-[13px] font-medium text-ink-muted hover:bg-subtle hover:text-ink transition-colors">
+              <span class="material-symbols-outlined text-[18px] shrink-0 text-ink-subtle" aria-hidden="true">logout</span>
+              <span class="hidden group-hover/sidebar:inline whitespace-nowrap">Log Out</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <!-- Theme Toggle -->
+      <div class="flex items-center justify-center border border-line rounded-full p-1 bg-canvas shrink-0">
+        <span class="flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-full bg-surface text-ink shadow-sm text-[12px] font-medium">
+          <span class="material-symbols-outlined text-[14px] text-ink shrink-0" aria-hidden="true">light_mode</span>
+          <span class="hidden group-hover/sidebar:inline whitespace-nowrap">Light</span>
+        </span>
+        <span class="hidden group-hover/sidebar:flex flex-1 items-center justify-center gap-1.5 py-1.5 text-ink-muted text-[12px] font-medium cursor-pointer hover:text-ink">
+          <span class="material-symbols-outlined text-[14px] shrink-0" aria-hidden="true">dark_mode</span>
+          <span class="whitespace-nowrap">Dark</span>
+        </span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 flex flex-col min-w-0 h-dvh overflow-y-auto pl-[72px] bg-canvas">
+      <!-- Top Bar -->
+      <header class="shrink-0 px-6 py-3 bg-surface border-b border-line flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="Back" class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-line bg-surface text-ink-muted hover:text-ink hover:bg-subtle transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          </button>
+          <div class="px-3 py-1 rounded-md bg-subtle border border-line">
+            <span class="font-headline font-bold text-[13px] tracking-wide text-ink uppercase">JOBS</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-full bg-neutral-900 text-white font-title font-semibold text-[12px] flex items-center justify-center shadow-sm ring-2 ring-white">
+            AM
+          </div>
+        </div>
+      </header>
+
+      <!-- Tabs & Actions Bar -->
+      <section class="shrink-0 px-6 pt-3 pb-0 bg-surface border-b border-line flex items-center justify-between gap-4">
+        <div class="flex items-center gap-6">
+          <button type="button" class="flex items-center gap-2 pb-3 border-b-2 border-brand text-ink font-semibold text-[13px]">
+            <span>Job Order Received</span>
+            <span id="job-count-badge" class="font-label text-[11px] font-semibold bg-brand text-white px-2 py-0.5 rounded-full tabular-nums">14</span>
+          </button>
+          <button type="button" class="flex items-center gap-2 pb-3 border-b-2 border-transparent text-ink-muted hover:text-ink text-[13px] font-medium transition-colors">
+            <span>All Jobs</span>
+          </button>
+          <button type="button" class="flex items-center gap-2 pb-3 border-b-2 border-transparent text-ink-muted hover:text-ink text-[13px] font-medium transition-colors">
+            <span>Ongoing</span>
+          </button>
+          <button type="button" class="flex items-center gap-2 pb-3 border-b-2 border-transparent text-ink-muted hover:text-ink text-[13px] font-medium transition-colors">
+            <span>Completed</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2.5 pb-2.5">
+          <button type="button" class="px-3 py-1.5 border border-line rounded-lg bg-surface text-ink-muted hover:text-ink text-[12px] font-medium flex items-center gap-2 transition-colors">
+            <span>All Status</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+          </button>
+          <button id="open-create-drawer-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-lg bg-brand text-white font-label font-semibold text-[13px] hover:bg-brand-hover shadow-sm transition-colors">
+            <span>Create</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_circle_outline</span>
+          </button>
+          <button type="button" aria-label="Filter columns" class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-line bg-surface text-ink-muted hover:text-ink hover:bg-subtle transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_list</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Confirmation Toast Banner -->
+      <div id="job-created-banner" hidden class="shrink-0 mx-6 mt-4 px-4 py-2.5 border border-brand-border rounded-xl bg-brand-soft flex items-center justify-between shadow-sm">
+        <div class="flex items-center gap-2.5 text-brand">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span id="job-created-text" class="font-title font-semibold text-[13px]">Job O-95 created and assigned to Mohammad Al Shehhi.</span>
+        </div>
+        <button id="dismiss-banner-btn" type="button" aria-label="Dismiss notice" class="text-brand/70 hover:text-brand">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Jobs Table -->
+      <section class="p-5 flex-1 min-h-0 flex flex-col">
+        <div class="w-full flex-1 min-h-[260px] border border-line rounded-xl bg-surface shadow-sm overflow-auto">
+          <table class="w-full border-collapse text-left">
+            <thead class="sticky top-0 z-[1] bg-subtle border-b border-line">
+              <tr>
+                <th scope="col" class="px-4 py-2.5 font-label text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Status</th>
+                <th scope="col" class="px-4 py-2.5 font-label text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Order No</th>
+                <th scope="col" class="px-4 py-2.5 font-label text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Customer</th>
+                <th scope="col" class="px-4 py-2.5 font-label text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Dates</th>
+                <th scope="col" class="px-4 py-2.5 font-label text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Shipments</th>
+                <th scope="col" class="px-4 py-2.5 font-label text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Mode</th>
+                <th scope="col" class="px-4 py-2.5 font-label text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Type</th>
+                <th scope="col" class="px-4 py-2.5 font-label text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Transit Mode</th>
+                <th scope="col" class="px-4 py-2.5 font-label text-[11px] font-semibold uppercase tracking-wider text-ink-muted">Commodity</th>
+              </tr>
+            </thead>
+            <tbody id="jobs-table-body" class="divide-y divide-line text-[13px]">
+              <tr class="hover:bg-subtle/70 transition-colors"><td class="px-4 py-2.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-800 border border-neutral-300 font-label text-[11px] font-semibold">Pending</span></td><td class="px-4 py-2.5 font-mono text-[12px] font-medium text-ink tabular-nums">O-55</td><td class="px-4 py-2.5 font-medium text-ink">Hassan</td><td class="px-4 py-2.5 text-ink-muted tabular-nums">May 10, 2024</td><td class="px-4 py-2.5"><span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-neutral-100 text-neutral-800"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span></span></td><td class="px-4 py-2.5 text-ink">LCL</td><td class="px-4 py-2.5 text-ink-muted">Import</td><td class="px-4 py-2.5 text-ink-muted">Ocean</td><td class="px-4 py-2.5 text-ink">Fire Fighting Equipment</td></tr>
+              <tr class="hover:bg-subtle/70 transition-colors"><td class="px-4 py-2.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-800 border border-neutral-300 font-label text-[11px] font-semibold">Pending</span></td><td class="px-4 py-2.5 font-mono text-[12px] font-medium text-ink tabular-nums">O-57</td><td class="px-4 py-2.5 font-medium text-ink">Tahnoon</td><td class="px-4 py-2.5 text-ink-muted tabular-nums">May 10, 2024</td><td class="px-4 py-2.5"><span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-neutral-100 text-neutral-800"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span></span></td><td class="px-4 py-2.5 text-ink">FCL</td><td class="px-4 py-2.5 text-ink-muted">Export</td><td class="px-4 py-2.5 text-ink-muted">Ocean</td><td class="px-4 py-2.5 text-ink">Power Generators - Heavy</td></tr>
+              <tr class="hover:bg-subtle/70 transition-colors"><td class="px-4 py-2.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-800 border border-neutral-300 font-label text-[11px] font-semibold">Pending</span></td><td class="px-4 py-2.5 font-mono text-[12px] font-medium text-ink tabular-nums">O-68</td><td class="px-4 py-2.5 font-medium text-ink">Yousuf</td><td class="px-4 py-2.5 text-ink-muted tabular-nums">May 10, 2024</td><td class="px-4 py-2.5"><span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-neutral-100 text-neutral-800"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span></span></td><td class="px-4 py-2.5 text-ink">FCL</td><td class="px-4 py-2.5 text-ink-muted">Export</td><td class="px-4 py-2.5 text-ink-muted">Air</td><td class="px-4 py-2.5 text-ink">Power Generators - Heavy</td></tr>
+              <tr class="hover:bg-subtle/70 transition-colors"><td class="px-4 py-2.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-800 border border-neutral-300 font-label text-[11px] font-semibold">Pending</span></td><td class="px-4 py-2.5 font-mono text-[12px] font-medium text-ink tabular-nums">O-69</td><td class="px-4 py-2.5 font-medium text-ink">Mohammed</td><td class="px-4 py-2.5 text-ink-muted tabular-nums">May 10, 2024</td><td class="px-4 py-2.5"><span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-neutral-100 text-neutral-800"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span></span></td><td class="px-4 py-2.5 text-ink">LCL</td><td class="px-4 py-2.5 text-ink-muted">Export</td><td class="px-4 py-2.5 text-ink-muted">Air</td><td class="px-4 py-2.5 text-ink">Office Furniture - AX</td></tr>
+              <tr class="hover:bg-subtle/70 transition-colors"><td class="px-4 py-2.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-800 border border-neutral-300 font-label text-[11px] font-semibold">Pending</span></td><td class="px-4 py-2.5 font-mono text-[12px] font-medium text-ink tabular-nums">O-76</td><td class="px-4 py-2.5 font-medium text-ink">Aisha</td><td class="px-4 py-2.5 text-ink-muted tabular-nums">May 10, 2024</td><td class="px-4 py-2.5"><span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-neutral-100 text-neutral-800"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span></span></td><td class="px-4 py-2.5 text-ink">LCL</td><td class="px-4 py-2.5 text-ink-muted">Import</td><td class="px-4 py-2.5 text-ink-muted">Air</td><td class="px-4 py-2.5 text-ink">Industrial Valves - BK</td></tr>
+              <tr class="hover:bg-subtle/70 transition-colors"><td class="px-4 py-2.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-800 border border-neutral-300 font-label text-[11px] font-semibold">Pending</span></td><td class="px-4 py-2.5 font-mono text-[12px] font-medium text-ink tabular-nums">O-78</td><td class="px-4 py-2.5 font-medium text-ink">Sara</td><td class="px-4 py-2.5 text-ink-muted tabular-nums">May 10, 2024</td><td class="px-4 py-2.5"><span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-neutral-100 text-neutral-800"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span></span></td><td class="px-4 py-2.5 text-ink">FCL</td><td class="px-4 py-2.5 text-ink-muted">Export</td><td class="px-4 py-2.5 text-ink-muted">Air</td><td class="px-4 py-2.5 text-ink">Office Furniture - AX</td></tr>
+              <tr class="hover:bg-subtle/70 transition-colors"><td class="px-4 py-2.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-800 border border-neutral-300 font-label text-[11px] font-semibold">Pending</span></td><td class="px-4 py-2.5 font-mono text-[12px] font-medium text-ink tabular-nums">O-80</td><td class="px-4 py-2.5 font-medium text-ink">Hamad</td><td class="px-4 py-2.5 text-ink-muted tabular-nums">May 10, 2024</td><td class="px-4 py-2.5"><span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-neutral-100 text-neutral-800"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span></span></td><td class="px-4 py-2.5 text-ink">LCL</td><td class="px-4 py-2.5 text-ink-muted">Import</td><td class="px-4 py-2.5 text-ink-muted">Ocean</td><td class="px-4 py-2.5 text-ink">Industrial Valves - BK</td></tr>
+              <tr class="hover:bg-subtle/70 transition-colors"><td class="px-4 py-2.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-800 border border-neutral-300 font-label text-[11px] font-semibold">Pending</span></td><td class="px-4 py-2.5 font-mono text-[12px] font-medium text-ink tabular-nums">O-83</td><td class="px-4 py-2.5 font-medium text-ink">Jassem</td><td class="px-4 py-2.5 text-ink-muted tabular-nums">May 10, 2024</td><td class="px-4 py-2.5"><span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-neutral-100 text-neutral-800"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span></span></td><td class="px-4 py-2.5 text-ink">LCL</td><td class="px-4 py-2.5 text-ink-muted">Import</td><td class="px-4 py-2.5 text-ink-muted">Air</td><td class="px-4 py-2.5 text-ink">Industrial Valves - BK</td></tr>
+              <tr class="hover:bg-subtle/70 transition-colors"><td class="px-4 py-2.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-800 border border-neutral-300 font-label text-[11px] font-semibold">Pending</span></td><td class="px-4 py-2.5 font-mono text-[12px] font-medium text-ink tabular-nums">O-86</td><td class="px-4 py-2.5 font-medium text-ink">Jumaa</td><td class="px-4 py-2.5 text-ink-muted tabular-nums">May 10, 2024</td><td class="px-4 py-2.5"><span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-neutral-100 text-neutral-800"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span></span></td><td class="px-4 py-2.5 text-ink">FCL</td><td class="px-4 py-2.5 text-ink-muted">Import</td><td class="px-4 py-2.5 text-ink-muted">Ocean</td><td class="px-4 py-2.5 text-ink">Fire Fighting Equipment</td></tr>
+              <tr class="hover:bg-subtle/70 transition-colors"><td class="px-4 py-2.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-800 border border-neutral-300 font-label text-[11px] font-semibold">Pending</span></td><td class="px-4 py-2.5 font-mono text-[12px] font-medium text-ink tabular-nums">O-90</td><td class="px-4 py-2.5 font-medium text-ink">Jumaa</td><td class="px-4 py-2.5 text-ink-muted tabular-nums">May 10, 2024</td><td class="px-4 py-2.5"><span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-neutral-100 text-neutral-800"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span></span></td><td class="px-4 py-2.5 text-ink">FCL</td><td class="px-4 py-2.5 text-ink-muted">Import</td><td class="px-4 py-2.5 text-ink-muted">Ocean</td><td class="px-4 py-2.5 text-ink">Power Generators - Heavy</td></tr>
+              <tr class="hover:bg-subtle/70 transition-colors"><td class="px-4 py-2.5"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral-100 text-neutral-800 border border-neutral-300 font-label text-[11px] font-semibold">Pending</span></td><td class="px-4 py-2.5 font-mono text-[12px] font-medium text-ink tabular-nums">O-92</td><td class="px-4 py-2.5 font-medium text-ink">Jumaa</td><td class="px-4 py-2.5 text-ink-muted tabular-nums">May 10, 2024</td><td class="px-4 py-2.5"><span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-neutral-100 text-neutral-800"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span></span></td><td class="px-4 py-2.5 text-ink">FCL</td><td class="px-4 py-2.5 text-ink-muted">Import</td><td class="px-4 py-2.5 text-ink-muted">Ocean</td><td class="px-4 py-2.5 text-ink">Sanitary Fixtures</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Interactive Create Job Drawer Overlay -->
+    <div id="create-job-overlay" hidden class="fixed inset-0 bg-slate-900/40 backdrop-blur-[1px] flex justify-end z-20">
+      <section aria-label="Create Job Drawer" class="w-[560px] max-w-full bg-surface border-l border-line shadow-2xl h-dvh max-h-dvh flex flex-col overflow-hidden">
+        <div class="flex-1 min-h-0 overflow-y-auto">
+          <!-- Drawer Header -->
+          <div class="drawer-header px-6 py-4 border-b border-line flex items-center justify-between bg-surface">
+            <h1 class="font-headline font-bold text-[17px] tracking-tight text-ink uppercase">CREATE JOB</h1>
+            <div class="flex items-center gap-2.5">
+              <select id="job-mode-select" aria-label="Job Mode" class="px-3 py-1.5 border border-line rounded-lg bg-surface text-ink font-label font-semibold text-[12px] focus:border-brand focus:ring-brand">
+                <option value="LCL" selected>LCL</option>
+                <option value="FCL">FCL</option>
+              </select>
+              <button id="close-create-drawer-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-line bg-surface text-ink-muted hover:text-ink hover:bg-subtle transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3-Step Stepper -->
+          <div class="drawer-stepper px-6 py-5 border-b border-line bg-subtle/50">
+            <div class="flex items-center justify-between">
+              <button type="button" data-step-nav="1" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+                <span id="step-circle-1" class="w-7 h-7 rounded-full bg-brand text-white flex items-center justify-center font-label font-semibold text-[12px] shadow-sm">1</span>
+                <span id="step-label-1" class="font-label font-semibold text-[11px] uppercase tracking-wide text-ink">BASIC DETAILS</span>
+              </button>
+              <div id="step-line-1" class="flex-1 h-1 bg-line mx-3 -mt-5 rounded-full"></div>
+              <button type="button" data-step-nav="2" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+                <span id="step-circle-2" class="w-7 h-7 rounded-full border border-line-strong bg-surface text-ink-muted flex items-center justify-center font-label font-semibold text-[12px]">2</span>
+                <span id="step-label-2" class="font-label font-medium text-[11px] uppercase tracking-wide text-ink-muted">CONTAINER DETAILS</span>
+              </button>
+              <div id="step-line-2" class="flex-1 h-1 bg-line mx-3 -mt-5 rounded-full"></div>
+              <button type="button" data-step-nav="3" class="flex flex-col items-center gap-1.5 cursor-pointer group">
+                <span id="step-circle-3" class="w-7 h-7 rounded-full border border-line-strong bg-surface text-ink-muted flex items-center justify-center font-label font-semibold text-[12px]">3</span>
+                <span id="step-label-3" class="font-label font-medium text-[11px] uppercase tracking-wide text-ink-muted">ASSIGN</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- STEP 1: BASIC DETAILS -->
+          <form id="step-panel-1" class="px-6 py-5 flex flex-col gap-5">
+            <div class="flex items-center justify-between py-1">
+              <span class="font-label font-semibold text-[12px] text-ink-muted uppercase tracking-wide">TRANSPORT TYPE :</span>
+              <div class="flex items-center gap-5">
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="transport" value="Import" checked class="text-brand focus:ring-brand border-line-strong">
+                  <span class="font-label font-medium text-[12px] text-ink uppercase">IMPORT</span>
+                </label>
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="transport" value="Export" class="text-brand focus:ring-brand border-line-strong">
+                  <span class="font-label font-medium text-[12px] text-ink uppercase">EXPORT</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between py-1">
+              <span class="font-label font-semibold text-[12px] text-ink-muted uppercase tracking-wide">TRANSIT MODE :</span>
+              <div class="flex items-center gap-5">
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="transit" value="Air" class="text-brand focus:ring-brand border-line-strong">
+                  <span class="font-label font-medium text-[12px] text-ink uppercase">AIR</span>
+                </label>
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="transit" value="Ocean" checked class="text-brand focus:ring-brand border-line-strong">
+                  <span class="font-label font-medium text-[12px] text-ink uppercase">OCEAN</span>
+                </label>
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="transit" value="Land" class="text-brand focus:ring-brand border-line-strong">
+                  <span class="font-label font-medium text-[12px] text-ink uppercase">LAND</span>
+                </label>
+              </div>
+            </div>
+
+            <label class="flex flex-col gap-1.5 w-full">
+              <span class="font-label font-semibold text-[12px] text-ink-muted uppercase tracking-wide">TRIP COORDINATOR</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-[16px] text-ink-subtle absolute left-3 pointer-events-none">person</span>
+                <select class="w-full pl-9 pr-3 py-2 rounded-lg border border-line bg-surface text-ink text-[13px] focus:border-brand focus:ring-brand">
+                  <option value="">Select coordinator</option>
+                  <option value="Ali Al Mansoori" selected>Ali Al Mansoori</option>
+                  <option value="Nadia Al Hashimi">Nadia Al Hashimi</option>
+                </select>
+              </div>
+            </label>
+
+            <div class="flex items-center justify-between py-1">
+              <span class="font-label font-semibold text-[12px] text-ink-muted uppercase tracking-wide">IS THERE ANY REQUIREMENT FOR COLD STORAGE? :</span>
+              <div class="flex items-center gap-5 shrink-0">
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="cold" value="yes" class="text-brand focus:ring-brand border-line-strong">
+                  <span class="font-label font-medium text-[12px] text-ink uppercase">YES</span>
+                </label>
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                  <input type="radio" name="cold" value="no" checked class="text-brand focus:ring-brand border-line-strong">
+                  <span class="font-label font-medium text-[12px] text-ink uppercase">NO</span>
+                </label>
+              </div>
+            </div>
+
+            <label class="flex flex-col gap-1.5 w-full">
+              <span class="font-label font-semibold text-[12px] text-ink-muted uppercase tracking-wide">REMARKS</span>
+              <textarea rows="3" placeholder="Add handling instructions or notes" class="w-full px-3 py-2 rounded-lg border border-line bg-surface text-ink text-[13px] placeholder:text-ink-subtle focus:border-brand focus:ring-brand"></textarea>
+            </label>
+
+            <label class="flex flex-col gap-1.5 w-full">
+              <span class="font-label font-semibold text-[12px] text-ink-muted uppercase tracking-wide">COMMODITY</span>
+              <select id="commodity-select" class="w-full px-3 py-2 rounded-lg border border-line bg-surface text-ink text-[13px] focus:border-brand focus:ring-brand">
+                <option value="Fire Fighting Equipment" selected>Fire Fighting Equipment</option>
+                <option value="Power Generators - Heavy">Power Generators - Heavy</option>
+                <option value="Office Furniture - AX">Office Furniture - AX</option>
+                <option value="Industrial Valves - BK">Industrial Valves - BK</option>
+              </select>
+            </label>
+          </form>
+
+          <!-- STEP 2: CONTAINER DETAILS -->
+          <div id="step-panel-2" hidden class="px-6 py-5 flex flex-col gap-4">
+            <div>
+              <h2 class="font-title font-bold text-[14px] text-ink uppercase tracking-wide">ADD CONTAINER AND CUSTOMERS</h2>
+              <p class="text-[12px] text-ink-muted mt-0.5">Select container and customers from the list to include in the task</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <select id="container-size-select" class="w-full px-3 py-2 rounded-lg border border-line bg-surface text-ink text-[13px] focus:border-brand focus:ring-brand">
+                <option value="">SELECT SIZE</option>
+                <option value="12 FT">SIZE : 12 FT</option>
+                <option value="20 FT">SIZE : 20 FT</option>
+                <option value="40 FT">SIZE : 40 FT</option>
+              </select>
+              <select id="container-id-select" class="w-full px-3 py-2 rounded-lg border border-line bg-surface text-ink font-mono text-[12px] focus:border-brand focus:ring-brand">
+                <option value="">SELECT CONTAINER</option>
+                <option value="DRV123123213(1)">DRV123123213(1)</option>
+                <option value="DRV984512090(2)">DRV984512090(2)</option>
+              </select>
+            </div>
+
+            <!-- Capacity Progress Bar -->
+            <div id="cbm-progress-block" hidden class="flex flex-col gap-1.5 p-3 rounded-lg bg-brand-soft border border-brand-border/60">
+              <div class="flex items-center justify-between">
+                <span id="cbm-remaining-label" class="font-title font-semibold text-[13px] text-brand tabular-nums">28.00 CBM to complete</span>
+                <span class="font-mono text-[12px] font-medium text-ink-muted tabular-nums">28 CBM</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-brand-tint overflow-hidden">
+                <div id="cbm-progress-bar" class="h-full bg-brand rounded-full transition-all duration-200" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[16px] text-ink-subtle absolute left-3 pointer-events-none">search</span>
+              <input id="customer-search-input" type="search" placeholder="Search customers..." class="w-full pl-9 pr-3 py-2 rounded-lg border border-line bg-surface text-ink text-[13px] placeholder:text-ink-subtle focus:border-brand focus:ring-brand">
+            </div>
+
+            <div id="customer-list" class="flex flex-col gap-2.5">
+              <!-- Hassan (expandable) -->
+              <div data-customer-row data-name="hassan" data-cbm="12.5" class="border border-line rounded-xl p-3 bg-surface flex flex-col gap-2.5 transition-colors">
+                <div class="flex items-center justify-between">
+                  <label class="flex items-center gap-3 cursor-pointer">
+                    <input type="checkbox" data-customer-check="Hassan" class="rounded border-line-strong text-brand focus:ring-brand">
+                    <span class="w-7 h-7 rounded-full bg-neutral-900 text-white font-title font-semibold text-[11px] flex items-center justify-center">HA</span>
+                    <span class="font-title font-semibold text-[13px] text-ink">Hassan</span>
+                  </label>
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-md border border-line bg-subtle text-ink tabular-nums">12.5 CBM</span>
+                    <button type="button" data-toggle-subitems="hassan-subitems" aria-label="Expand Hassan shipments" class="text-ink-muted hover:text-ink">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+                    </button>
+                  </div>
+                </div>
+                <div id="hassan-subitems" hidden class="divide-y divide-line border-t border-line pt-1.5 pl-6">
+                  <div class="py-1.5 flex items-center justify-between">
+                    <span class="flex items-center gap-2 text-ink-muted"><span class="material-symbols-outlined text-[14px] text-ink" aria-hidden="true">inventory_2</span><span class="font-mono text-[12px] text-ink tabular-nums">(109-200-182) × 2</span></span>
+                    <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-subtle border border-line text-ink-muted tabular-nums">2.50 CBM</span>
+                  </div>
+                  <div class="py-1.5 flex items-center justify-between">
+                    <span class="flex items-center gap-2 text-ink-muted"><span class="material-symbols-outlined text-[14px] text-ink" aria-hidden="true">inventory_2</span><span class="font-mono text-[12px] text-ink tabular-nums">(109-200-183) × 2</span></span>
+                    <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-subtle border border-line text-ink-muted tabular-nums">2.50 CBM</span>
+                  </div>
+                  <div class="py-1.5 flex items-center justify-between">
+                    <span class="flex items-center gap-2 text-ink-muted"><span class="material-symbols-outlined text-[14px] text-ink" aria-hidden="true">inventory_2</span><span class="font-mono text-[12px] text-ink tabular-nums">(109-200-184) × 2</span></span>
+                    <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-subtle border border-line text-ink-muted tabular-nums">2.50 CBM</span>
+                  </div>
+                  <div class="py-1.5 flex items-center justify-between">
+                    <span class="flex items-center gap-2 text-ink-muted"><span class="material-symbols-outlined text-[14px] text-ink" aria-hidden="true">inventory_2</span><span class="font-mono text-[12px] text-ink tabular-nums">(109-200-185) × 2</span></span>
+                    <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-subtle border border-line text-ink-muted tabular-nums">2.50 CBM</span>
+                  </div>
+                  <div class="py-1.5 flex items-center justify-between">
+                    <span class="flex items-center gap-2 text-ink-muted"><span class="material-symbols-outlined text-[14px] text-ink" aria-hidden="true">inventory_2</span><span class="font-mono text-[12px] text-ink tabular-nums">(109-200-186) × 2</span></span>
+                    <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-subtle border border-line text-ink-muted tabular-nums">2.50 CBM</span>
+                  </div>
+                </div>
+              </div>
+
+              <div data-customer-row data-name="tahnoon" data-cbm="6.5" class="border border-line rounded-xl px-3 py-2.5 bg-surface flex items-center justify-between transition-colors">
+                <label class="flex items-center gap-3 cursor-pointer">
+                  <input type="checkbox" data-customer-check="Tahnoon" class="rounded border-line-strong text-brand focus:ring-brand">
+                  <span class="w-7 h-7 rounded-full bg-neutral-200 text-neutral-900 font-title font-semibold text-[11px] flex items-center justify-center">TA</span>
+                  <span class="font-medium text-[13px] text-ink">Tahnoon</span>
+                </label>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-md border border-line bg-subtle text-ink tabular-nums">6.5 CBM</span>
+                  <span class="material-symbols-outlined text-[18px] text-ink-subtle" aria-hidden="true">expand_more</span>
+                </div>
+              </div>
+
+              <div data-customer-row data-name="yousuf" data-cbm="8.5" class="border border-line rounded-xl px-3 py-2.5 bg-surface flex items-center justify-between transition-colors">
+                <label class="flex items-center gap-3 cursor-pointer">
+                  <input type="checkbox" data-customer-check="Yousuf" class="rounded border-line-strong text-brand focus:ring-brand">
+                  <span class="w-7 h-7 rounded-full bg-neutral-200 text-neutral-900 font-title font-semibold text-[11px] flex items-center justify-center">YO</span>
+                  <span class="font-medium text-[13px] text-ink">Yousuf</span>
+                </label>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-md border border-line bg-subtle text-ink tabular-nums">8.5 CBM</span>
+                  <span class="material-symbols-outlined text-[18px] text-ink-subtle" aria-hidden="true">expand_more</span>
+                </div>
+              </div>
+
+              <div data-customer-row data-name="mohammed" data-cbm="0.47" class="border border-line rounded-xl px-3 py-2.5 bg-surface flex items-center justify-between transition-colors">
+                <label class="flex items-center gap-3 cursor-pointer">
+                  <input type="checkbox" data-customer-check="Mohammed" class="rounded border-line-strong text-brand focus:ring-brand">
+                  <span class="w-7 h-7 rounded-full bg-neutral-200 text-neutral-900 font-title font-semibold text-[11px] flex items-center justify-center">MO</span>
+                  <span class="font-medium text-[13px] text-ink">Mohammed</span>
+                </label>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-md border border-line bg-subtle text-ink tabular-nums">0.47 CBM</span>
+                  <span class="material-symbols-outlined text-[18px] text-ink-subtle" aria-hidden="true">expand_more</span>
+                </div>
+              </div>
+
+              <div data-customer-row data-name="aisha" data-cbm="4.2" class="border border-line rounded-xl px-3 py-2.5 bg-surface flex items-center justify-between transition-colors">
+                <label class="flex items-center gap-3 cursor-pointer">
+                  <input type="checkbox" data-customer-check="Aisha" class="rounded border-line-strong text-brand focus:ring-brand">
+                  <span class="w-7 h-7 rounded-full bg-neutral-200 text-neutral-900 font-title font-semibold text-[11px] flex items-center justify-center">AI</span>
+                  <span class="font-medium text-[13px] text-ink">Aisha</span>
+                </label>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-md border border-line bg-subtle text-ink tabular-nums">4.2 CBM</span>
+                  <span class="material-symbols-outlined text-[18px] text-ink-subtle" aria-hidden="true">expand_more</span>
+                </div>
+              </div>
+
+              <div data-customer-row data-name="hamad" data-cbm="3.1" class="border border-line rounded-xl px-3 py-2.5 bg-surface flex items-center justify-between transition-colors">
+                <label class="flex items-center gap-3 cursor-pointer">
+                  <input type="checkbox" data-customer-check="Hamad" class="rounded border-line-strong text-brand focus:ring-brand">
+                  <span class="w-7 h-7 rounded-full bg-neutral-200 text-neutral-900 font-title font-semibold text-[11px] flex items-center justify-center">HM</span>
+                  <span class="font-medium text-[13px] text-ink">Hamad</span>
+                </label>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-md border border-line bg-subtle text-ink tabular-nums">3.1 CBM</span>
+                  <span class="material-symbols-outlined text-[18px] text-ink-subtle" aria-hidden="true">expand_more</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: ASSIGN -->
+          <div id="step-panel-3" hidden class="px-6 py-5 flex flex-col gap-4">
+            <div>
+              <h2 class="font-title font-bold text-[14px] text-ink uppercase tracking-wide">ASSIGN JOB TO DRIVER</h2>
+              <p class="text-[12px] text-ink-muted mt-0.5">Choose the driver which you want to assign the job</p>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="relative flex-1 flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-[16px] text-ink-subtle absolute left-3 pointer-events-none">search</span>
+                <input id="driver-search-input" type="search" placeholder="Search drivers..." class="w-full pl-9 pr-3 py-2 rounded-lg border border-line bg-surface text-ink text-[13px] placeholder:text-ink-subtle focus:border-brand focus:ring-brand">
+              </div>
+              <button type="button" class="px-3.5 py-2 rounded-lg border border-line bg-surface text-ink font-label font-semibold text-[12px] uppercase flex items-center gap-1.5 hover:bg-subtle">
+                <span>DRIVER</span>
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+              </button>
+            </div>
+
+            <div id="driver-list" class="flex flex-col gap-2.5">
+              <!-- Driver 1 (expandable for vehicle selection) -->
+              <div data-driver-card data-driver-name="MOHAMMAD AL SHEHHI" class="border border-line rounded-xl p-3.5 bg-surface flex flex-col gap-3 transition-colors">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full bg-neutral-900 text-white font-title font-semibold text-[12px] flex items-center justify-center">MS</span>
+                    <div class="flex flex-col">
+                      <span class="font-title font-semibold text-[13px] text-ink uppercase">MOHAMMAD AL SHEHHI</span>
+                      <span class="text-[11px] text-ink-muted flex items-center gap-1"><span class="material-symbols-outlined text-[13px] text-brand" aria-hidden="true">location_on</span>23 BIN AL MAJID STREET, DUBAI</span>
+                    </div>
+                  </div>
+                  <button type="button" data-toggle-driver="driver-form-1" aria-label="Select Mohammad Al Shehhi" class="w-8 h-8 rounded-lg border border-line bg-surface text-ink-muted flex items-center justify-center hover:border-brand hover:text-brand transition-colors">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+
+                <div id="driver-form-1" hidden class="flex flex-col gap-3 pt-3 border-t border-line">
+                  <div class="grid grid-cols-2 gap-3">
+                    <label class="flex flex-col gap-1">
+                      <span class="font-label font-semibold text-[11px] uppercase text-ink-muted">CONTAINER NUMBER</span>
+                      <select class="w-full px-3 py-1.5 rounded-lg border border-line bg-surface text-ink text-[12px] focus:border-brand focus:ring-brand">
+                        <option value="">SELECT CONTAINERS</option>
+                        <option value="DRV123123213(1)" selected>DRV123123213(1)</option>
+                      </select>
+                    </label>
+                    <label class="flex flex-col gap-1">
+                      <span class="font-label font-semibold text-[11px] uppercase text-ink-muted">TRAILER TYPE</span>
+                      <select class="w-full px-3 py-1.5 rounded-lg border border-line bg-surface text-ink text-[12px] focus:border-brand focus:ring-brand">
+                        <option value="BOXTRUCK" selected>BOXTRUCK</option>
+                        <option value="FLATBED">FLATBED</option>
+                      </select>
+                    </label>
+                    <label class="flex flex-col gap-1">
+                      <span class="font-label font-semibold text-[11px] uppercase text-ink-muted">TRAILER NUMBER</span>
+                      <input type="text" value="23" class="w-full px-3 py-1.5 rounded-lg border border-line bg-surface text-ink font-mono text-[12px] tabular-nums focus:border-brand focus:ring-brand">
+                    </label>
+                    <label class="flex flex-col gap-1">
+                      <span class="font-label font-semibold text-[11px] uppercase text-ink-muted">SELECT VEHICLE</span>
+                      <select class="w-full px-3 py-1.5 rounded-lg border border-line bg-surface text-ink font-mono text-[12px] focus:border-brand focus:ring-brand">
+                        <option value="DXB-175204" selected>DXB-175204</option>
+                        <option value="AUH-884120">AUH-884120</option>
+                      </select>
+                    </label>
+                  </div>
+                  <button type="button" class="w-full py-2 px-3 rounded-lg border border-dashed border-brand-border bg-brand-soft/60 text-brand flex items-center justify-center gap-1.5 hover:bg-brand-soft transition-colors">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_location_alt</span>
+                    <span class="font-label font-semibold text-[11px] uppercase">ADD/EDIT DROPOFF LOCATION (IF THERE IS MULTIPLE LOCATIONS)</span>
+                  </button>
+                </div>
+              </div>
+
+              <div data-driver-card data-driver-name="TAHNOON AHMADI" class="border border-line rounded-xl px-3.5 py-3 bg-surface flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-full bg-neutral-200 text-neutral-900 font-title font-semibold text-[12px] flex items-center justify-center">TA</span>
+                  <div class="flex flex-col">
+                    <span class="font-title font-semibold text-[13px] text-ink uppercase">TAHNOON AHMADI</span>
+                    <span class="text-[11px] text-ink-muted flex items-center gap-1"><span class="material-symbols-outlined text-[13px] text-ink-subtle" aria-hidden="true">location_on</span>12 SHAIKH BIN ABDULLAH STREET, FUJAIRAH</span>
+                  </div>
+                </div>
+                <button type="button" aria-label="Select Tahnoon Ahmadi" class="w-8 h-8 rounded-lg border border-line bg-surface text-ink-muted flex items-center justify-center hover:border-brand hover:text-brand">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+
+              <div data-driver-card data-driver-name="MARIAM AL TUNAIBI" class="border border-line rounded-xl px-3.5 py-3 bg-surface flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-full bg-neutral-200 text-neutral-900 font-title font-semibold text-[12px] flex items-center justify-center">MT</span>
+                  <div class="flex flex-col">
+                    <span class="font-title font-semibold text-[13px] text-ink uppercase">MARIAM AL TUNAIBI</span>
+                    <span class="text-[11px] text-ink-muted flex items-center gap-1"><span class="material-symbols-outlined text-[13px] text-ink-subtle" aria-hidden="true">location_on</span>45 AL QASIMIYAH STREET, SHARJAH</span>
+                  </div>
+                </div>
+                <button type="button" aria-label="Select Mariam Al Tunaibi" class="w-8 h-8 rounded-lg border border-line bg-surface text-ink-muted flex items-center justify-center hover:border-brand hover:text-brand">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+
+              <div data-driver-card data-driver-name="MUBARAK AL AMRI" class="border border-line rounded-xl px-3.5 py-3 bg-surface flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-full bg-neutral-200 text-neutral-900 font-title font-semibold text-[12px] flex items-center justify-center">MA</span>
+                  <div class="flex flex-col">
+                    <span class="font-title font-semibold text-[13px] text-ink uppercase">MUBARAK AL AMRI</span>
+                    <span class="text-[11px] text-ink-muted flex items-center gap-1"><span class="material-symbols-outlined text-[13px] text-ink-subtle" aria-hidden="true">location_on</span>19 AN NASR STREET, QATIF</span>
+                  </div>
+                </div>
+                <button type="button" aria-label="Select Mubarak Al Amri" class="w-8 h-8 rounded-lg border border-line bg-surface text-ink-muted flex items-center justify-center hover:border-brand hover:text-brand">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+
+              <div data-driver-card data-driver-name="MONA AL GURG" class="border border-line rounded-xl px-3.5 py-3 bg-surface flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-full bg-neutral-200 text-neutral-900 font-title font-semibold text-[12px] flex items-center justify-center">MG</span>
+                  <div class="flex flex-col">
+                    <div class="flex items-center gap-2">
+                      <span class="font-title font-semibold text-[13px] text-ink uppercase">MONA AL GURG</span>
+                      <span class="font-label font-semibold text-[10px] px-2 py-0.5 rounded-full border border-neutral-300 bg-neutral-100 text-neutral-800">ASSIGNED</span>
+                    </div>
+                    <span class="text-[11px] text-ink-muted flex items-center gap-1"><span class="material-symbols-outlined text-[13px] text-ink-subtle" aria-hidden="true">location_on</span>10 AL WASL STREET, TABUK</span>
+                  </div>
+                </div>
+                <button type="button" aria-label="Select Mona Al Gurg" class="w-8 h-8 rounded-lg border border-line bg-surface text-ink-muted flex items-center justify-center hover:border-brand hover:text-brand">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+
+              <div data-driver-card data-driver-name="SAIF AL SHAMSI" class="border border-line rounded-xl px-3.5 py-3 bg-surface flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 rounded-full bg-neutral-200 text-neutral-900 font-title font-semibold text-[12px] flex items-center justify-center">SS</span>
+                  <div class="flex flex-col">
+                    <span class="font-title font-semibold text-[13px] text-ink uppercase">SAIF AL SHAMSI</span>
+                    <span class="text-[11px] text-ink-muted flex items-center gap-1"><span class="material-symbols-outlined text-[13px] text-ink-subtle" aria-hidden="true">location_on</span>41 AL SHARQ BIN KHOOR STREET, UMM AL QUWAIN</span>
+                  </div>
+                </div>
+                <button type="button" aria-label="Select Saif Al Shamsi" class="w-8 h-8 rounded-lg border border-line bg-surface text-ink-muted flex items-center justify-center hover:border-brand hover:text-brand">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="drawer-footer shrink-0 px-6 py-4 border-t border-line bg-surface flex items-center justify-between">
+          <button id="drawer-back-btn" hidden type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg border border-line bg-surface text-ink font-label font-semibold text-[12px] hover:bg-subtle transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>BACK</span>
+          </button>
+          <div id="drawer-back-spacer"></div>
+          <button id="drawer-next-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2 rounded-lg bg-brand text-white font-label font-semibold text-[12px] hover:bg-brand-hover shadow-sm transition-colors">
+            <span id="drawer-next-label">NEXT</span>
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var currentStep = 1;
+      var orderCounter = 95;
+      var jobCount = 14;
+
+      var overlay = document.getElementById('create-job-overlay');
+      var openBtn = document.getElementById('open-create-drawer-btn');
+      var closeBtn = document.getElementById('close-create-drawer-btn');
+      var backBtn = document.getElementById('drawer-back-btn');
+      var backSpacer = document.getElementById('drawer-back-spacer');
+      var nextBtn = document.getElementById('drawer-next-btn');
+      var nextLabel = document.getElementById('drawer-next-label');
+      var banner = document.getElementById('job-created-banner');
+      var bannerText = document.getElementById('job-created-text');
+      var dismissBannerBtn = document.getElementById('dismiss-banner-btn');
+      var tableBody = document.getElementById('jobs-table-body');
+      var jobCountBadge = document.getElementById('job-count-badge');
+
+      var panels = {
+        1: document.getElementById('step-panel-1'),
+        2: document.getElementById('step-panel-2'),
+        3: document.getElementById('step-panel-3')
+      };
+
+      function setStep(step) {
+        currentStep = step;
+        [1, 2, 3].forEach(function (idx) {
+          panels[idx].hidden = idx !== step;
+          var circle = document.getElementById('step-circle-' + idx);
+          var label = document.getElementById('step-label-' + idx);
+          if (idx < step) {
+            circle.className = 'w-7 h-7 rounded-full bg-brand text-white flex items-center justify-center shadow-sm';
+            circle.innerHTML = '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>';
+            label.className = 'font-label font-semibold text-[11px] uppercase tracking-wide text-brand';
+          } else if (idx === step) {
+            circle.className = 'w-7 h-7 rounded-full bg-brand text-white flex items-center justify-center font-label font-semibold text-[12px] shadow-sm';
+            circle.textContent = String(idx);
+            label.className = 'font-label font-semibold text-[11px] uppercase tracking-wide text-ink';
+          } else {
+            circle.className = 'w-7 h-7 rounded-full border border-line-strong bg-surface text-ink-muted flex items-center justify-center font-label font-semibold text-[12px]';
+            circle.textContent = String(idx);
+            label.className = 'font-label font-medium text-[11px] uppercase tracking-wide text-ink-muted';
+          }
+        });
+
+        document.getElementById('step-line-1').className = step > 1 ? 'flex-1 h-1 bg-brand mx-3 -mt-5 rounded-full' : 'flex-1 h-1 bg-line mx-3 -mt-5 rounded-full';
+        document.getElementById('step-line-2').className = step > 2 ? 'flex-1 h-1 bg-brand mx-3 -mt-5 rounded-full' : 'flex-1 h-1 bg-line mx-3 -mt-5 rounded-full';
+
+        backBtn.hidden = step === 1;
+        backSpacer.hidden = step !== 1;
+        nextLabel.textContent = step === 3 ? 'ASSIGN' : 'NEXT';
+      }
+
+      openBtn.addEventListener('click', function () {
+        setStep(1);
+        overlay.hidden = false;
+      });
+
+      closeBtn.addEventListener('click', function () {
+        overlay.hidden = true;
+      });
+
+      backBtn.addEventListener('click', function () {
+        if (currentStep > 1) setStep(currentStep - 1);
+      });
+
+      nextBtn.addEventListener('click', function () {
+        if (currentStep < 3) {
+          setStep(currentStep + 1);
+        } else {
+          var mode = document.getElementById('job-mode-select').value;
+          var transportEl = document.querySelector('input[name="transport"]:checked');
+          var transitEl = document.querySelector('input[name="transit"]:checked');
+          var commodityEl = document.getElementById('commodity-select');
+          var checkedCustomer = document.querySelector('[data-customer-check]:checked');
+          var customerName = checkedCustomer ? checkedCustomer.getAttribute('data-customer-check') : 'Hassan';
+
+          var tr = document.createElement('tr');
+          tr.className = 'bg-brand-soft/60 hover:bg-brand-soft transition-colors';
+          tr.innerHTML =
+            '<td class="px-4 py-3"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-neutral-900 text-white border border-neutral-900 font-label text-[11px] font-semibold">Assigned</span></td>' +
+            '<td class="px-4 py-3 font-mono text-[12px] font-medium text-ink tabular-nums">O-' + orderCounter + '</td>' +
+            '<td class="px-4 py-3 font-medium text-ink">' + customerName + '</td>' +
+            '<td class="px-4 py-3 text-ink-muted tabular-nums">May 10, 2024</td>' +
+            '<td class="px-4 py-3"><span class="inline-flex items-center justify-center w-7 h-7 rounded-md bg-neutral-100 text-neutral-800"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span></span></td>' +
+            '<td class="px-4 py-3 text-ink">' + mode + '</td>' +
+            '<td class="px-4 py-3 text-ink-muted">' + (transportEl ? transportEl.value : 'Import') + '</td>' +
+            '<td class="px-4 py-3 text-ink-muted">' + (transitEl ? transitEl.value : 'Ocean') + '</td>' +
+            '<td class="px-4 py-3 text-ink">' + commodityEl.value + '</td>';
+
+          tableBody.insertBefore(tr, tableBody.firstChild);
+          jobCount += 1;
+          jobCountBadge.textContent = String(jobCount);
+          bannerText.textContent = 'Job O-' + orderCounter + ' created for ' + customerName + ' and assigned to Mohammad Al Shehhi.';
+          orderCounter += 1;
+          overlay.hidden = true;
+          banner.hidden = false;
+        }
+      });
+
+      dismissBannerBtn.addEventListener('click', function () {
+        banner.hidden = true;
+      });
+
+      document.querySelectorAll('[data-step-nav]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          setStep(Number(btn.getAttribute('data-step-nav')));
+        });
+      });
+
+      var sizeSelect = document.getElementById('container-size-select');
+      var containerSelect = document.getElementById('container-id-select');
+      var cbmBlock = document.getElementById('cbm-progress-block');
+      var cbmLabel = document.getElementById('cbm-remaining-label');
+      var cbmBar = document.getElementById('cbm-progress-bar');
+
+      function updateCbm() {
+        var hasContainer = sizeSelect.value !== '' || containerSelect.value !== '';
+        cbmBlock.hidden = !hasContainer;
+        var total = 0;
+        document.querySelectorAll('[data-customer-row]').forEach(function (row) {
+          var cb = row.querySelector('input[type="checkbox"]');
+          if (cb && cb.checked) {
+            total += parseFloat(row.getAttribute('data-cbm') || '0');
+            row.classList.add('border-brand', 'bg-brand-soft/40');
+            row.classList.remove('border-line', 'bg-surface');
+          } else {
+            row.classList.remove('border-brand', 'bg-brand-soft/40');
+            row.classList.add('border-line', 'bg-surface');
+          }
+        });
+        var remaining = Math.max(0, 28 - total);
+        var pct = Math.min(100, (total / 28) * 100);
+        cbmLabel.textContent = remaining.toFixed(2) + ' CBM to complete';
+        cbmBar.style.width = pct.toFixed(1) + '%';
+      }
+
+      sizeSelect.addEventListener('change', updateCbm);
+      containerSelect.addEventListener('change', updateCbm);
+      document.querySelectorAll('[data-customer-check]').forEach(function (cb) {
+        cb.addEventListener('change', updateCbm);
+      });
+
+      document.querySelectorAll('[data-toggle-subitems]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = document.getElementById(btn.getAttribute('data-toggle-subitems'));
+          var isHidden = target.hidden;
+          target.hidden = !isHidden;
+          btn.querySelector('.material-symbols-outlined').textContent = isHidden ? 'expand_less' : 'expand_more';
+        });
+      });
+
+      document.getElementById('customer-search-input').addEventListener('input', function (e) {
+        var q = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('[data-customer-row]').forEach(function (row) {
+          var name = row.getAttribute('data-name');
+          row.hidden = q !== '' && name.indexOf(q) === -1;
+        });
+      });
+
+      document.querySelectorAll('[data-toggle-driver]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var form = document.getElementById(btn.getAttribute('data-toggle-driver'));
+          var card = btn.closest('[data-driver-card]');
+          var isHidden = form.hidden;
+          form.hidden = !isHidden;
+          btn.querySelector('.material-symbols-outlined').textContent = isHidden ? 'remove' : 'add';
+          if (isHidden) {
+            card.classList.add('border-brand', 'ring-1', 'ring-brand/20', 'bg-brand-soft/20');
+            card.classList.remove('border-line', 'bg-surface');
+          } else {
+            card.classList.remove('border-brand', 'ring-1', 'ring-brand/20', 'bg-brand-soft/20');
+            card.classList.add('border-line', 'bg-surface');
+          }
+        });
+      });
+
+      document.getElementById('driver-search-input').addEventListener('input', function (e) {
+        var q = e.target.value.trim().toLowerCase();
+        document.querySelectorAll('[data-driver-card]').forEach(function (card) {
+          var name = (card.getAttribute('data-driver-name') || '').toLowerCase();
+          card.hidden = q !== '' && name.indexOf(q) === -1;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
